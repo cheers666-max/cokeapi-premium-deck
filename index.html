@@ -8,87 +8,92 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
-/* === FIXED-STAGE BASE (aiforce / Frontend Slides) === */
 html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#F2EEDF);}
 .deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#F2EEDF);}
 .deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--paper,#F2EEDF);}
 .slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--paper,#F2EEDF);}
 .slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1;}
-img,svg{max-width:100%;max-height:100%;}
+img,svg{max-width:100%;max-height:100%;display:block;}
 .deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000;display:flex;align-items:center;gap:10px;background:rgba(42,36,27,0.07);padding:9px 18px;border-radius:999px;backdrop-filter:blur(6px);}
 .deck-controls .dot{width:8px;height:8px;border-radius:50%;background:rgba(42,36,27,0.25);transition:background .3s,width .3s;cursor:pointer;}
 .deck-controls .dot.active{background:var(--ink);width:24px;border-radius:999px;}
 .deck-controls .counter{font-family:var(--font-display);font-weight:600;font-size:20px;color:var(--ink-soft);padding:0 8px;}
-@media print{
-  html,body{width:1920px;height:auto;overflow:visible;background:#fff;}
-  .deck-viewport{position:static;overflow:visible;background:#fff;}
-  .deck-stage{position:static;transform:none!important;background:none;}
-  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;}
-  .deck-controls{display:none!important;}
-}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important;}}
-
+@media print{html,body{width:1920px;height:auto;overflow:visible;background:#fff;}.deck-viewport{position:static;overflow:visible;}.deck-stage{position:static;transform:none!important;}.slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;width:1920px;height:1080px;break-after:page;}.deck-controls{display:none!important;}}
 :root{
   --paper:#F2EEDF; --ink:#2A241B; --ink-soft:#5C5345;
   --pink:#E1A4C2; --lemon:#D6DD63; --blush:#E8C9B6; --sage:#B7C7A8; --lilac:#C9BEDC;
-  --violet:#C4B5FD; --card-fill:rgba(255,255,255,0.55);
+  --card-fill:rgba(255,255,255,0.55);
   --rule-soft:rgba(42,36,27,0.18); --rule-medium:rgba(42,36,27,0.35);
   --font-display:'Noto Serif SC','Albert Sans',serif;
   --font-body:'Albert Sans','Noto Serif SC',sans-serif;
   --ease:cubic-bezier(0.16,1,0.3,1);
 }
 *{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:var(--font-body);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
-.h-display,.h-title,.h-section,.h-card{font-family:var(--font-display);font-weight:700;line-height:1.2;letter-spacing:0;color:var(--ink);}
-em.soft{font-style:normal;font-weight:700;color:var(--ink);background:linear-gradient(180deg,transparent 58%,var(--blush) 58%,var(--blush) 90%,transparent 90%);padding:0 .06em;}
+body{font-family:var(--font-body);color:var(--ink);-webkit-font-smoothing:antialiased;}
+.h-display,.h-title,.h-section{font-family:var(--font-display);font-weight:700;line-height:1.2;color:var(--ink);}
+em.soft{font-style:normal;font-weight:700;background:linear-gradient(180deg,transparent 58%,var(--blush) 58%,var(--blush) 90%,transparent 90%);padding:0 .06em;}
 em.soft.lemon{background:linear-gradient(180deg,transparent 58%,var(--lemon) 58%,var(--lemon) 90%,transparent 90%);}
 em.soft.lilac{background:linear-gradient(180deg,transparent 58%,var(--lilac) 58%,var(--lilac) 90%,transparent 90%);}
-.body-text{font-family:var(--font-body);font-weight:500;line-height:1.65;color:var(--ink);}
-.lead{font-family:var(--font-body);font-weight:600;line-height:1.5;color:var(--ink-soft);}
-.card{background:var(--card-fill);border-radius:30px;padding:40px 44px;}
-.pill{display:inline-flex;align-items:center;gap:14px;border-radius:999px;padding:12px 28px;font-family:var(--font-body);font-weight:700;font-size:28px;color:var(--ink);line-height:1.15;background:var(--paper);border:1.5px solid var(--ink);align-self:flex-start;}
-.pill .pdot{width:16px;height:16px;border-radius:50%;display:inline-block;}
-.pill .pdot.sage{background:var(--sage);} .pill .pdot.pink{background:var(--pink);} .pill .pdot.lemon{background:var(--lemon);} .pill .pdot.lilac{background:var(--lilac);} .pill .pdot.blush{background:var(--blush);}
-.numeral{font-family:var(--font-display);font-weight:700;font-size:56px;color:var(--ink);line-height:0.9;}
-.prompt{background:rgba(255,255,255,0.72);border-left:5px solid var(--pink);border-radius:0 22px 22px 0;padding:22px 28px;font-size:26px;line-height:1.5;font-weight:600;color:var(--ink);}
-.speak{background:rgba(255,255,255,0.55);border-radius:22px;padding:22px 28px;font-size:26px;line-height:1.5;font-weight:600;color:var(--ink-soft);}
+.lead{font-weight:600;line-height:1.5;color:var(--ink-soft);}
+.card{background:var(--card-fill);border-radius:28px;padding:36px 40px;}
+.pill{display:inline-flex;align-items:center;gap:12px;border-radius:999px;padding:11px 24px;font-weight:700;font-size:26px;color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);align-self:flex-start;}
+.pill .pdot{width:14px;height:14px;border-radius:50%;}
+.pdot.sage{background:var(--sage);} .pdot.pink{background:var(--pink);} .pdot.lemon{background:var(--lemon);} .pdot.lilac{background:var(--lilac);} .pdot.blush{background:var(--blush);}
+.numeral{font-family:var(--font-display);font-weight:700;font-size:52px;line-height:.9;}
+.prompt{background:rgba(255,255,255,.75);border-left:5px solid var(--pink);border-radius:0 18px 18px 0;padding:18px 22px;font-size:22px;line-height:1.45;font-weight:600;}
+.speak{background:rgba(255,255,255,.55);border-radius:20px;padding:20px 26px;font-size:26px;line-height:1.5;font-weight:600;color:var(--ink-soft);}
 .speak strong{color:var(--ink);}
-.swatch-row{position:absolute;top:64px;right:80px;display:flex;gap:18px;}
-.swatch-dot{width:48px;height:48px;border-radius:50%;}
+.swatch-row{position:absolute;top:56px;right:72px;display:flex;gap:16px;}
+.swatch-dot{width:44px;height:44px;border-radius:50%;}
 .swatch-dot.pink{background:var(--pink);} .swatch-dot.lemon{background:var(--lemon);} .swatch-dot.blush{background:var(--blush);} .swatch-dot.sage{background:var(--sage);} .swatch-dot.lilac{background:var(--lilac);}
-.slide-pad{position:absolute;inset:0;padding:88px 88px 100px;display:flex;flex-direction:column;justify-content:center;gap:28px;}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+.slide-pad{position:absolute;inset:0;padding:80px 80px 96px;display:flex;flex-direction:column;justify-content:center;gap:24px;}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
 .slide.visible .reveal{opacity:1;transform:translateY(0);}
-.slide.visible .reveal:nth-child(1){transition-delay:.05s;} .slide.visible .reveal:nth-child(2){transition-delay:.14s;}
-.slide.visible .reveal:nth-child(3){transition-delay:.23s;} .slide.visible .reveal:nth-child(4){transition-delay:.32s;}
-.slide.visible .reveal:nth-child(5){transition-delay:.41s;} .slide.visible .reveal:nth-child(6){transition-delay:.5s;}
-
-.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;}
+.slide.visible .reveal:nth-child(1){transition-delay:.05s;} .slide.visible .reveal:nth-child(2){transition-delay:.12s;}
+.slide.visible .reveal:nth-child(3){transition-delay:.2s;} .slide.visible .reveal:nth-child(4){transition-delay:.28s;}
+.slide.visible .reveal:nth-child(5){transition-delay:.36s;} .slide.visible .reveal:nth-child(6){transition-delay:.44s;}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;}
-.grid-4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;}
-.card h3{font-family:var(--font-display);font-size:36px;font-weight:700;margin:10px 0 14px;line-height:1.25;}
-.card .label{font-size:22px;font-weight:700;color:var(--ink-soft);letter-spacing:.02em;}
-.card .desc{font-size:26px;line-height:1.5;font-weight:500;color:var(--ink-soft);}
-.card ul{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:10px;}
-.card ul li{position:relative;padding-left:28px;font-size:24px;line-height:1.4;font-weight:500;}
-.card ul li::before{content:"●";position:absolute;left:0;color:var(--pink);font-size:18px;top:2px;}
-.card .result{margin-top:18px;font-size:22px;font-weight:700;color:var(--ink);}
-
-.cover-inner{position:absolute;inset:0;padding:100px 100px 120px;display:flex;flex-direction:column;justify-content:flex-end;gap:28px;}
-.brand-row{display:flex;align-items:center;gap:18px;margin-bottom:auto;padding-top:12px;}
-.brand-row .name{font-family:var(--font-display);font-weight:700;font-size:42px;}
-.brand-row .api{color:var(--ink);background:linear-gradient(180deg,transparent 58%,var(--lilac) 58%,var(--lilac) 92%,transparent 92%);padding:0 .04em;}
-.meta-pills{display:flex;flex-wrap:wrap;gap:14px;}
-.meta-pills span{display:inline-flex;padding:12px 22px;border-radius:999px;background:rgba(255,255,255,.6);border:1.5px solid var(--rule-medium);font-weight:700;font-size:24px;}
-
-.step-list{display:flex;flex-direction:column;gap:22px;}
-.step-row{display:grid;grid-template-columns:72px 1fr;gap:28px;align-items:start;background:var(--card-fill);border-radius:26px;padding:28px 36px;}
-.step-row .body-text{font-size:32px;}
-.flow-3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:18px;align-items:stretch;}
-.flow-arrow{display:grid;place-items:center;font-size:42px;font-weight:700;color:var(--ink-soft);}
-.closer-inner{position:absolute;inset:0;padding:100px;display:flex;flex-direction:column;justify-content:center;gap:36px;}
-.url-big{font-family:var(--font-display);font-weight:700;font-size:56px;color:var(--ink);text-decoration:none;background:linear-gradient(180deg,transparent 58%,var(--lemon) 58%,var(--lemon) 90%,transparent 90%);align-self:flex-start;padding:0 .08em;}
+.card h3{font-family:var(--font-display);font-size:32px;font-weight:700;margin:8px 0 12px;line-height:1.25;}
+.card .label{font-size:20px;font-weight:700;color:var(--ink-soft);}
+.card .desc{font-size:24px;line-height:1.45;font-weight:500;color:var(--ink-soft);}
+.card ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:8px;}
+.card ul li{position:relative;padding-left:24px;font-size:22px;line-height:1.35;font-weight:500;}
+.card ul li::before{content:"●";position:absolute;left:0;color:var(--pink);font-size:16px;top:1px;}
+.card .result{margin-top:14px;font-size:20px;font-weight:700;color:var(--ink);}
+.cover-inner{position:absolute;inset:0;padding:90px 90px 110px;display:flex;flex-direction:column;justify-content:flex-end;gap:24px;}
+.brand-row .name{font-family:var(--font-display);font-weight:700;font-size:40px;}
+.brand-row .api{background:linear-gradient(180deg,transparent 58%,var(--lilac) 58%,var(--lilac) 92%,transparent 92%);padding:0 .04em;}
+.meta-pills{display:flex;flex-wrap:wrap;gap:12px;}
+.meta-pills span{display:inline-flex;padding:10px 20px;border-radius:999px;background:rgba(255,255,255,.6);border:1.5px solid var(--rule-medium);font-weight:700;font-size:22px;}
+.step-list{display:flex;flex-direction:column;gap:18px;}
+.step-row{display:grid;grid-template-columns:64px 1fr;gap:24px;align-items:start;background:var(--card-fill);border-radius:24px;padding:24px 32px;}
+.step-row .body-text{font-size:30px;font-weight:500;line-height:1.45;}
+.flow-3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:16px;align-items:stretch;}
+.flow-arrow{display:grid;place-items:center;font-size:40px;font-weight:700;color:var(--ink-soft);}
+.closer-inner{position:absolute;inset:0;padding:90px;display:flex;flex-direction:column;justify-content:center;gap:28px;}
+.url-big{font-family:var(--font-display);font-weight:700;font-size:52px;color:var(--ink);text-decoration:none;background:linear-gradient(180deg,transparent 58%,var(--lemon) 58%,var(--lemon) 90%,transparent 90%);align-self:flex-start;padding:0 .08em;}
 .hint-k{position:fixed;right:28px;bottom:28px;z-index:1001;font-size:14px;color:rgba(42,36,27,.45);font-weight:600;}
+
+/* story + photo */
+.story-split{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;height:100%;}
+.story-photo{border-radius:32px;overflow:hidden;height:720px;background:#e8e2d4;box-shadow:0 28px 60px -28px rgba(42,36,27,.35);border:1px solid rgba(42,36,27,.08);}
+.story-photo img{width:100%;height:100%;object-fit:cover;object-position:center;}
+.story-quote{font-family:var(--font-display);font-size:34px;line-height:1.55;font-weight:600;color:var(--ink);max-width:820px;}
+.story-meta{font-size:24px;font-weight:700;color:var(--ink-soft);letter-spacing:.02em;}
+.beat{display:flex;gap:16px;align-items:flex-start;padding:18px 22px;background:rgba(255,255,255,.55);border-radius:18px;}
+.beat .t{font-size:22px;font-weight:700;min-width:72px;color:var(--ink);}
+.beat .d{font-size:24px;font-weight:500;line-height:1.4;color:var(--ink-soft);}
+.photo-card{padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:420px;}
+.photo-card .ph{height:180px;overflow:hidden;background:#e8e2d4;}
+.photo-card .ph img{width:100%;height:100%;object-fit:cover;}
+.photo-card .bd{padding:26px 28px 30px;flex:1;display:flex;flex-direction:column;}
+.scene-who{font-size:18px;font-weight:700;color:var(--ink-soft);margin-bottom:6px;}
+.before-after{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:10px;}
+.ba{border-radius:20px;padding:22px 24px;}
+.ba .k{font-size:18px;font-weight:700;margin-bottom:8px;opacity:.75;}
+.ba .v{font-size:24px;font-weight:600;line-height:1.4;}
+.callback{font-family:var(--font-display);font-size:40px;line-height:1.4;font-weight:700;}
 </style>
 </head>
 <body>
@@ -99,403 +104,430 @@ em.soft.lilac{background:linear-gradient(180deg,transparent 58%,var(--lilac) 58%
 <section class="slide" data-label="封面">
   <div class="swatch-row"><span class="swatch-dot pink"></span><span class="swatch-dot lemon"></span><span class="swatch-dot blush"></span><span class="swatch-dot sage"></span><span class="swatch-dot lilac"></span></div>
   <div class="cover-inner">
-    <div class="brand-row reveal">
-      <div class="name">Coke<span class="api">API</span></div>
-    </div>
+    <div class="brand-row reveal"><div class="name">Coke<span class="api">API</span></div></div>
     <div class="pill reveal"><span class="pdot lilac"></span> 产品介绍 · 客户与渠道</div>
-    <h1 class="h-display reveal" style="font-size:92px;max-width:1500px;" lang="zh">一个入口<br>用上<em class="soft">写、画、拍</em></h1>
-    <p class="lead reveal" style="font-size:36px;max-width:1200px;" lang="zh">写文案、出海报、出短视频——打开网站就能试。<br>适合个人办事，也适合团队统一接入。</p>
-    <div class="meta-pills reveal">
-      <span>写 · 文本</span><span>画 · 图像</span><span>拍 · 视频</span><span>按量试用</span>
+    <h1 class="h-display reveal" style="font-size:86px;max-width:1500px;" lang="zh">一个入口<br>用上<em class="soft">写、画、拍</em></h1>
+    <p class="lead reveal" style="font-size:34px;max-width:1180px;" lang="zh">不是先学 AI，是先把一件急事办成。<br>写文案、出海报、出短视频——打开网站就能试。</p>
+    <div class="meta-pills reveal"><span>写 · 文本</span><span>画 · 图像</span><span>拍 · 视频</span><span>按量试用</span></div>
+  </div>
+</section>
+
+<!-- 02 STORY OPEN -->
+<section class="slide" data-label="开场故事">
+  <div class="slide-pad" style="padding-top:72px;padding-bottom:88px;">
+    <div class="story-split">
+      <div>
+        <div class="pill reveal"><span class="pdot blush"></span> 先讲一个真实场景</div>
+        <p class="story-meta reveal" style="margin-top:22px;" lang="zh">周五 16:40 · 运营小刘</p>
+        <h2 class="h-section reveal" style="font-size:52px;margin-top:12px;" lang="zh">老板说：晚上七点前<br>要四条文案、一张主图</h2>
+        <p class="story-quote reveal" style="margin-top:28px;" lang="zh">「空白文档开着，光标在闪。她不是不会写——是今天已经写空了。」</p>
+        <div class="speak reveal" style="margin-top:28px;"><strong>口播：</strong>如果你也经历过这一刻，今天这套内容就是给你的。</div>
+      </div>
+      <div class="story-photo reveal"><img src="assets/story_deadline.jpg" alt="赶稿压力" /></div>
     </div>
   </div>
 </section>
 
-<!-- 02 AGENDA -->
+<!-- 03 AGENDA -->
 <section class="slide" data-label="议程">
   <div class="slide-pad">
     <div class="pill reveal"><span class="pdot sage"></span> 今天怎么讲</div>
-    <h2 class="h-section reveal" style="font-size:64px;" lang="zh">今天只讲清楚 <em class="soft">三件事</em></h2>
-    <p class="lead reveal" style="font-size:32px;" lang="zh">听完能清楚：AI 能干嘛、中转站管什么、回去怎么开始。</p>
+    <h2 class="h-section reveal" style="font-size:58px;" lang="zh">听完只要带走 <em class="soft">两件事</em></h2>
+    <p class="lead reveal" style="font-size:30px;" lang="zh">中转站是干嘛的；回去怎么自己试一次。中间用小刘的故事串起来。</p>
     <div class="grid-3">
       <div class="card reveal" style="background:var(--blush)">
-        <div class="label">01 · 约 8 分钟</div>
-        <h3 lang="zh">AI 能干嘛</h3>
-        <p class="desc" lang="zh">写、画、拍，以及六个可直接照着说的例子。</p>
-        <ul>
-          <li>分清写 / 画 / 拍适合什么活</li>
-          <li>带走六条可复制话术</li>
-          <li>先出草稿，再改第二版</li>
-        </ul>
+        <div class="label">01 · 共鸣</div>
+        <h3 lang="zh">她卡在哪</h3>
+        <p class="desc" lang="zh">工具散、怕编程、对不上工作——先对上你的真实压力。</p>
       </div>
       <div class="card reveal" style="background:var(--sage)">
-        <div class="label">02 · 约 10 分钟</div>
-        <h3 lang="zh">中转站有什么用</h3>
-        <p class="desc" lang="zh">一个入口用多家模型；个人与企业分别能拿到什么。</p>
-        <ul>
-          <li>少开户、少充值、少切换</li>
-          <li>网页试用 vs 团队统一接入</li>
-          <li>按量付费，不夸大承诺</li>
-        </ul>
+        <div class="label">02 · 看见</div>
+        <h3 lang="zh">写、画、拍</h3>
+        <p class="desc" lang="zh">六个能照抄的场景话术。不是概念，是今晚能交差的活。</p>
       </div>
       <div class="card reveal" style="background:var(--lilac)">
-        <div class="label">03 · 约 8 分钟</div>
-        <h3 lang="zh">怎么开始 / 合作</h3>
-        <p class="desc" lang="zh">三步上手；渠道怎么讲、怎么跟。</p>
-        <ul>
-          <li>登录 → 选类型 → 粘贴话术</li>
-          <li>渠道：场景 → 试用 → 合作</li>
-          <li>明确下一步动作</li>
-        </ul>
+        <div class="label">03 · 行动</div>
+        <h3 lang="zh">三步开跑</h3>
+        <p class="desc" lang="zh">打开网站 → 选类型 → 粘贴话术。渠道还能带走打法。</p>
       </div>
     </div>
     <div class="speak reveal"><strong>开场口播：</strong>今天不讲代码。听完只要带走两件事——中转站是干嘛的，以及回去怎么自己试一次。</div>
   </div>
 </section>
 
-<!-- 03 PAIN -->
-<section class="slide" data-label="痛点">
+<!-- 04 PAIN STORY -->
+<section class="slide" data-label="痛点故事">
   <div class="slide-pad">
-    <div class="pill reveal"><span class="pdot pink"></span> 先说清楚卡点</div>
-    <h2 class="h-section reveal" style="font-size:64px;" lang="zh">很多人卡在「<em class="soft">AI 太绕</em>」</h2>
-    <p class="lead reveal" style="font-size:32px;" lang="zh">常见担心就三样：怕学不会、怕选错工具、怕一听就要写代码。</p>
-    <div class="grid-3">
+    <div class="pill reveal"><span class="pdot pink"></span> 共鸣</div>
+    <h2 class="h-section reveal" style="font-size:56px;" lang="zh">小刘不是不会用电脑<br>是 <em class="soft">AI 太绕</em></h2>
+    <div class="grid-3" style="margin-top:8px;">
       <div class="card reveal" style="background:var(--blush)">
         <span class="numeral">1</span>
         <h3 lang="zh">工具太散</h3>
-        <p class="desc" lang="zh">今天这个、明天那个，学不过来。</p>
-        <p class="result" lang="zh">结果是：开了很多 App，一件事也没办成。</p>
+        <p class="desc" lang="zh">手机装了五个 AI App。每个都会一点，没有一个帮她今晚交差。</p>
+        <p class="result" lang="zh">故事感：开了很多门，却进不了房间。</p>
       </div>
       <div class="card reveal" style="background:var(--pink)">
         <span class="numeral">2</span>
         <h3 lang="zh">怕要编程</h3>
-        <p class="desc" lang="zh">一看到「接口、代码」就想关掉。</p>
-        <p class="result" lang="zh">结果是：把 AI 当成「程序员的事」。</p>
+        <p class="desc" lang="zh">一听「接口、Key、模型名」，她下意识觉得：这是程序员的事。</p>
+        <p class="result" lang="zh">故事感：把能用的工具，误判成门槛。</p>
       </div>
       <div class="card reveal" style="background:var(--lilac)">
         <span class="numeral">3</span>
-        <h3 lang="zh">不知道能干嘛</h3>
-        <p class="desc" lang="zh">听说很强，但跟自己工作对不上。</p>
-        <p class="result" lang="zh">结果是：打开看一眼，关掉再也不用。</p>
+        <h3 lang="zh">对不上工作</h3>
+        <p class="desc" lang="zh">AI 很强——但强在哪，跟「七点前四条文案」对不上。</p>
+        <p class="result" lang="zh">故事感：能力很炫，却救不了今天的截止。</p>
       </div>
     </div>
-    <div class="speak reveal"><strong>互动：</strong>举手看一下——有没有打开过 ChatGPT 或某个 AI App，不知道能干嘛，就关掉了？</div>
+    <div class="speak reveal"><strong>互动：</strong>举手看一下——有没有打开过 ChatGPT，不知道能干嘛，就关掉了？</div>
   </div>
 </section>
 
-<!-- 04 STUCK -->
+<!-- 05 STUCK -->
 <section class="slide" data-label="卡住点">
   <div class="slide-pad">
-    <div class="pill reveal"><span class="pdot lemon"></span> 常见卡住点</div>
-    <h2 class="h-section reveal" style="font-size:60px;" lang="zh">三个问题，直接给说法</h2>
+    <div class="pill reveal"><span class="pdot lemon"></span> 把卡点拆开</div>
+    <h2 class="h-section reveal" style="font-size:54px;" lang="zh">三个问题，给她（也给你）说法</h2>
     <div class="grid-3">
       <div class="card reveal" style="background:var(--lemon)">
-        <div class="label">问题 01</div>
-        <h3 lang="zh">要不要学提示词？</h3>
-        <p class="desc" lang="zh">先会说人话就行。像跟同事交代任务一样写清楚，边用边熟。</p>
-        <p class="result" lang="zh">答：先会用。今天动作：粘贴一页话术试一次。</p>
+        <div class="label">她会问</div>
+        <h3 lang="zh">要不要先学提示词？</h3>
+        <p class="desc" lang="zh">不用。像跟同事交代任务一样说清楚：给谁看、卖点、要几版。</p>
+        <p class="result" lang="zh">行动：先会用，边用边熟。</p>
       </div>
       <div class="card reveal" style="background:var(--blush)">
-        <div class="label">问题 02</div>
+        <div class="label">她会问</div>
         <h3 lang="zh">要不要找程序员？</h3>
-        <p class="desc" lang="zh">网页上就能试。先跑通一个小场景，再决定要不要接入系统。</p>
-        <p class="result" lang="zh">答：今天不需要。先打开网站出草稿。</p>
+        <p class="desc" lang="zh">今晚不需要。网页打开就能试；跑通了再谈接系统。</p>
+        <p class="result" lang="zh">行动：今天先出草稿。</p>
       </div>
       <div class="card reveal" style="background:var(--sage)">
-        <div class="label">问题 03</div>
-        <h3 lang="zh">哪个工具靠谱？</h3>
-        <p class="desc" lang="zh">先选一个入口，别到处换。CokeAPI 把写 / 画 / 拍放在一起。</p>
-        <p class="result" lang="zh">答：先固定一个入口：www.cokeapi.com</p>
+        <div class="label">她会问</div>
+        <h3 lang="zh">到底选哪个工具？</h3>
+        <p class="desc" lang="zh">先固定一个入口，别再换。CokeAPI 把写 / 画 / 拍放一起。</p>
+        <p class="result" lang="zh">行动：记住 www.cokeapi.com</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 05 CAPABILITY -->
+<!-- 06 CAPABILITY -->
 <section class="slide" data-label="写画拍">
   <div class="slide-pad">
-    <div class="pill reveal"><span class="pdot lilac"></span> AI 能做什么</div>
-    <h2 class="h-section reveal" style="font-size:60px;" lang="zh">先记住三件事：<em class="soft lemon">写、画、拍</em></h2>
-    <p class="lead reveal" style="font-size:30px;" lang="zh">口播：不用先懂模型名。这周要写文案、出海报、出短视频——都可以先让它出一版草稿。</p>
+    <div class="pill reveal"><span class="pdot lilac"></span> 看见能力</div>
+    <h2 class="h-section reveal" style="font-size:52px;" lang="zh">小刘今晚只需要三件事：<em class="soft lemon">写、画、拍</em></h2>
+    <p class="lead reveal" style="font-size:28px;" lang="zh">口播：不用先懂模型名。文案、主图、短视频——都可以先出一版草稿。</p>
     <div class="grid-3">
-      <div class="card reveal" style="background:var(--lilac)">
-        <span class="numeral">写</span>
-        <h3 lang="zh">先出文字草稿</h3>
-        <p class="desc" lang="zh">适合运营、销售、管理者。先出 2–4 版语气，再改成你的口气。</p>
-        <ul>
-          <li>朋友圈 / 投放文案</li>
-          <li>邮件、方案、周报提纲</li>
-          <li>客服话术与 FAQ</li>
-        </ul>
-        <p class="result" lang="zh">本周可试：第 7 页「果茶朋友圈」话术</p>
+      <div class="card photo-card reveal" style="background:var(--lilac)">
+        <div class="ph"><img src="assets/write.jpg" alt="写" /></div>
+        <div class="bd">
+          <h3 lang="zh">写：先出文字草稿</h3>
+          <p class="desc" lang="zh">给卖点与字数，一次出 3–4 版语气，她挑一版改成自己的口气。</p>
+          <p class="result" lang="zh">今晚：四条朋友圈草稿</p>
+        </div>
       </div>
-      <div class="card reveal" style="background:var(--blush)">
-        <span class="numeral">画</span>
-        <h3 lang="zh">先出图片草稿</h3>
-        <p class="desc" lang="zh">适合电商与活动视觉。先看氛围与构图，再精修品牌细节。</p>
-        <ul>
-          <li>活动海报 / 主视觉</li>
-          <li>电商主图氛围</li>
-          <li>社媒配图候选</li>
-        </ul>
-        <p class="result" lang="zh">本周可试：第 7 页「眼霜主图」话术</p>
+      <div class="card photo-card reveal" style="background:var(--blush)">
+        <div class="ph"><img src="assets/draw.jpg" alt="画" /></div>
+        <div class="bd">
+          <h3 lang="zh">画：先出图片草稿</h3>
+          <p class="desc" lang="zh">一句话说清画面，先看氛围，再让设计精修品牌细节。</p>
+          <p class="result" lang="zh">今晚：一张竖版主图方向</p>
+        </div>
       </div>
-      <div class="card reveal" style="background:var(--sage)">
-        <span class="numeral">拍</span>
-        <h3 lang="zh">先出短视频素材</h3>
-        <p class="desc" lang="zh">适合内容与直播团队。先出 3–8 秒片段，再剪口播与字幕。</p>
-        <ul>
-          <li>开场片头</li>
-          <li>产品演示短素材</li>
-          <li>活动预告片段</li>
-        </ul>
-        <p class="result" lang="zh">本周可试：第 7 页「咖啡豆开场」话术</p>
+      <div class="card photo-card reveal" style="background:var(--sage)">
+        <div class="ph"><img src="assets/video.jpg" alt="拍" /></div>
+        <div class="bd">
+          <h3 lang="zh">拍：先出短视频素材</h3>
+          <p class="desc" lang="zh">先出 3–8 秒片头，确认风格，再剪口播字幕。</p>
+          <p class="result" lang="zh">下周：上新开场片段</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 06 HOW TO ASK -->
+<!-- 07 HOW TO ASK -->
 <section class="slide" data-label="怎么交代">
   <div class="slide-pad">
-    <div class="pill reveal"><span class="pdot blush"></span> 能力深讲 · 怎么说清楚</div>
-    <h2 class="h-section reveal" style="font-size:56px;" lang="zh">交代清楚这三件事，草稿会好很多</h2>
+    <div class="pill reveal"><span class="pdot blush"></span> 关键转折</div>
+    <h2 class="h-section reveal" style="font-size:52px;" lang="zh">她不是不会写 Prompt<br>是没把任务说清楚</h2>
     <div class="step-list">
-      <div class="step-row reveal"><span class="numeral">1</span><p class="body-text" lang="zh">说清给谁看——客户 / 老板 / 朋友圈 / 客服同事。</p></div>
-      <div class="step-row reveal"><span class="numeral">2</span><p class="body-text" lang="zh">列 2–3 个卖点或限制——字数、语气、禁忌词、画面元素。</p></div>
-      <div class="step-row reveal"><span class="numeral">3</span><p class="body-text" lang="zh">要几版、什么风格——种草 / 促销 / 正式 / 明亮食欲感。</p></div>
+      <div class="step-row reveal"><span class="numeral">1</span><p class="body-text" lang="zh">给谁看——老板、客户，还是朋友圈路人？</p></div>
+      <div class="step-row reveal"><span class="numeral">2</span><p class="body-text" lang="zh">2–3 个卖点或限制——少糖、清爽、60 字内、不要夸张承诺。</p></div>
+      <div class="step-row reveal"><span class="numeral">3</span><p class="body-text" lang="zh">要几版、什么风格——种草 / 促销 / 故事感，一次给足选择。</p></div>
     </div>
-    <div class="speak reveal"><strong>口播：</strong>别追求一次完美。先有一版能改的，再改成你的口气。</div>
+    <div class="speak reveal"><strong>口播：</strong>别追求一次完美。先有一版能改的，再改成你的口气——这才是今晚能交差的路径。</div>
   </div>
 </section>
 
-<!-- 07 SCENES MARKETING -->
+<!-- 08 MARKETING SCENES -->
 <section class="slide" data-label="营销场景">
   <div class="slide-pad">
-    <div class="pill reveal"><span class="pdot pink"></span> 应用场景 · 内容与营销</div>
-    <h2 class="h-section reveal" style="font-size:52px;" lang="zh">这三件事，运营电商<em class="soft">每周都在做</em></h2>
-    <p class="lead reveal" style="font-size:28px;" lang="zh">紫色框可直接粘贴。挑一个本周就要交差的活对照。</p>
+    <div class="pill reveal"><span class="pdot pink"></span> 场景 · 内容与营销</div>
+    <h2 class="h-section reveal" style="font-size:48px;" lang="zh">把「交差」拆成三张可粘贴的牌</h2>
+    <p class="lead reveal" style="font-size:26px;" lang="zh">口播：挑一个本周非交不可的活。紫色框直接粘贴。</p>
     <div class="grid-3">
-      <div class="card reveal" style="background:var(--blush)">
-        <div class="label">运营 / 市场 · 周二前要发</div>
-        <h3 lang="zh">朋友圈与广告文案</h3>
-        <p class="desc" lang="zh">给卖点与规则，一次出多版语气。预期：4 条短文案，挑 1 条改口气。</p>
-        <div class="prompt" style="margin-top:18px;font-size:22px;" lang="zh">「新品果茶少糖清爽，写 4 条朋友圈：2 种草 / 1 促销 / 1 故事，各 60 字内。」</div>
+      <div class="card photo-card reveal" style="background:var(--blush)">
+        <div class="ph"><img src="assets/copywriting.jpg" alt="" /></div>
+        <div class="bd">
+          <div class="scene-who">运营小刘 · 周二前要发</div>
+          <h3 lang="zh">朋友圈与广告文案</h3>
+          <p class="desc" lang="zh">预期：4 条短文案，挑 1 条改口气发出去。</p>
+          <div class="prompt" style="margin-top:auto;" lang="zh">「新品果茶少糖清爽，写 4 条朋友圈：2 种草 / 1 促销 / 1 故事，各 60 字内。」</div>
+        </div>
       </div>
-      <div class="card reveal" style="background:var(--lilac)">
-        <div class="label">电商美工 · 大促前定主图</div>
-        <h3 lang="zh">主图与活动海报</h3>
-        <p class="desc" lang="zh">一句话说清画面与比例。预期：1 张竖版氛围图，对齐设计方向。</p>
-        <div class="prompt" style="margin-top:18px;font-size:22px;" lang="zh">「眼霜双十一主图：白底高级感，突出淡纹与满减，竖版主图。」</div>
+      <div class="card photo-card reveal" style="background:var(--lilac)">
+        <div class="ph"><img src="assets/poster.jpg" alt="" /></div>
+        <div class="bd">
+          <div class="scene-who">电商美工 · 大促前定主图</div>
+          <h3 lang="zh">主图与活动海报</h3>
+          <p class="desc" lang="zh">预期：1 张竖版氛围图，跟设计对齐方向。</p>
+          <div class="prompt" style="margin-top:auto;" lang="zh">「眼霜双十一主图：白底高级感，突出淡纹与满减，竖版主图。」</div>
+        </div>
       </div>
-      <div class="card reveal" style="background:var(--sage)">
-        <div class="label">内容 / 直播 · 上新前出片头</div>
-        <h3 lang="zh">短视频开场素材</h3>
-        <p class="desc" lang="zh">说清时长与镜头顺序。预期：3 秒开场，能直接进剪辑软件试。</p>
-        <div class="prompt" style="margin-top:18px;font-size:22px;" lang="zh">「咖啡豆上新，3 秒开场：特写→冲泡→成品，明亮食欲感。」</div>
+      <div class="card photo-card reveal" style="background:var(--sage)">
+        <div class="ph"><img src="assets/shortvideo.jpg" alt="" /></div>
+        <div class="bd">
+          <div class="scene-who">内容同学 · 上新前出片头</div>
+          <h3 lang="zh">短视频开场素材</h3>
+          <p class="desc" lang="zh">预期：3 秒开场，能直接进剪辑软件试。</p>
+          <div class="prompt" style="margin-top:auto;" lang="zh">「咖啡豆上新，3 秒开场：特写→冲泡→成品，明亮食欲感。」</div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 08 SCENES OFFICE -->
+<!-- 09 OFFICE SCENES -->
 <section class="slide" data-label="办公场景">
   <div class="slide-pad">
-    <div class="pill reveal"><span class="pdot sage"></span> 应用场景 · 办公与服务</div>
-    <h2 class="h-section reveal" style="font-size:52px;" lang="zh">办公室天天用得上的 <em class="soft">三件事</em></h2>
+    <div class="pill reveal"><span class="pdot sage"></span> 场景 · 办公与服务</div>
+    <h2 class="h-section reveal" style="font-size:48px;" lang="zh">不只营销——办公室也有「今晚必须交」</h2>
     <div class="grid-3">
-      <div class="card reveal" style="background:var(--lemon)">
-        <div class="label">客服 / 售后</div>
-        <h3 lang="zh">统一售后话术</h3>
-        <p class="desc" lang="zh">高频问题整理成可复制回复。</p>
-        <div class="prompt" style="margin-top:18px;font-size:22px;" lang="zh">「退货运费谁承担？写 2 版：安抚型 + 政策说明型，各 80 字内。」</div>
+      <div class="card photo-card reveal" style="background:var(--lemon)">
+        <div class="ph"><img src="assets/service.jpg" alt="" /></div>
+        <div class="bd">
+          <div class="scene-who">客服阿敏 · 统一口径</div>
+          <h3 lang="zh">售后话术</h3>
+          <div class="prompt" style="margin-top:auto;font-size:20px;" lang="zh">「退货运费谁承担？写 2 版：安抚型 + 政策说明型，各 80 字内。」</div>
+        </div>
       </div>
-      <div class="card reveal" style="background:var(--blush)">
-        <div class="label">管理者 / 项目</div>
-        <h3 lang="zh">会议纪要与待办</h3>
-        <p class="desc" lang="zh">结论、待办、负责人、截止日期。</p>
-        <div class="prompt" style="margin-top:18px;font-size:22px;" lang="zh">「整理一页纪要：结论三条、待办表（负责人+截止日期）、下次对齐时间。」</div>
+      <div class="card photo-card reveal" style="background:var(--blush)">
+        <div class="ph"><img src="assets/meeting.jpg" alt="" /></div>
+        <div class="bd">
+          <div class="scene-who">项目经理 · 会后十分钟</div>
+          <h3 lang="zh">纪要与待办</h3>
+          <div class="prompt" style="margin-top:auto;font-size:20px;" lang="zh">「整理一页纪要：结论三条、待办表（负责人+截止日期）、下次对齐时间。」</div>
+        </div>
       </div>
-      <div class="card reveal" style="background:var(--lilac)">
-        <div class="label">外贸 / 跨境</div>
-        <h3 lang="zh">英文询盘邮件</h3>
-        <p class="desc" lang="zh">先出目标语言草稿，再校对数字交期。</p>
-        <div class="prompt" style="margin-top:18px;font-size:22px;" lang="zh">「把产品介绍改成礼貌英文询盘回复，交期 15 天、可寄小样，语气专业。」</div>
+      <div class="card photo-card reveal" style="background:var(--lilac)">
+        <div class="ph"><img src="assets/translate.jpg" alt="" /></div>
+        <div class="bd">
+          <div class="scene-who">外贸小周 · 询盘待回</div>
+          <h3 lang="zh">英文询盘邮件</h3>
+          <div class="prompt" style="margin-top:auto;font-size:20px;" lang="zh">「把产品介绍改成礼貌英文询盘回复，交期 15 天、可寄小样，语气专业。」</div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 09 ROLE FIT -->
-<section class="slide" data-label="按岗位选">
+<!-- 10 BEFORE AFTER -->
+<section class="slide" data-label="前后对比">
   <div class="slide-pad">
-    <div class="pill reveal"><span class="pdot lemon"></span> 按岗位选</div>
-    <h2 class="h-section reveal" style="font-size:56px;" lang="zh">对一下你的岗位，回去试一条</h2>
-    <div class="grid-2">
-      <div class="card reveal" style="background:var(--blush)"><h3 lang="zh">运营 / 市场</h3><p class="desc" lang="zh">文案、海报、活动预告 → 用营销场景页话术</p><p class="result" lang="zh">本周动作：发一条朋友圈草稿再改口气</p></div>
-      <div class="card reveal" style="background:var(--lilac)"><h3 lang="zh">电商同学</h3><p class="desc" lang="zh">主图、详情文案、短视频 → 用画 / 拍话术</p><p class="result" lang="zh">本周动作：出一张竖版主图氛围</p></div>
-      <div class="card reveal" style="background:var(--sage)"><h3 lang="zh">客服 / 服务</h3><p class="desc" lang="zh">标准回复、安抚话术 → 用办公场景页</p><p class="result" lang="zh">本周动作：整理 1 个高频 FAQ 双版本</p></div>
-      <div class="card reveal" style="background:var(--lemon)"><h3 lang="zh">管理者 / 小团队</h3><p class="desc" lang="zh">纪要、对外邮件 → 用办公场景页</p><p class="result" lang="zh">本周动作：用一场会的笔记出一页纪要</p></div>
+    <div class="pill reveal"><span class="pdot lemon"></span> 故事转折</div>
+    <h2 class="h-section reveal" style="font-size:52px;" lang="zh">同一天，两种结局</h2>
+    <div class="story-split" style="margin-top:8px;">
+      <div>
+        <div class="before-after">
+          <div class="ba reveal" style="background:var(--blush)">
+            <div class="k">Before · 16:40</div>
+            <div class="v" lang="zh">空白文档、五个 App、越慌越写不出。</div>
+          </div>
+          <div class="ba reveal" style="background:var(--sage)">
+            <div class="k">After · 17:05</div>
+            <div class="v" lang="zh">粘贴话术 → 四版文案 + 一张主图方向 → 改口气发出。</div>
+          </div>
+        </div>
+        <p class="story-quote reveal" style="margin-top:28px;font-size:30px;" lang="zh">「省下的不是灵感，是被截止时间掐住的那口气。」</p>
+        <div class="speak reveal" style="margin-top:22px;"><strong>口播：</strong>AI 不是替你成为文案高手——是让你今晚先有东西可改。</div>
+      </div>
+      <div class="story-photo reveal" style="height:640px;"><img src="assets/story_relief.jpg" alt="轻松" /></div>
     </div>
   </div>
 </section>
 
-<!-- 10 RELAY -->
+<!-- 11 RELAY -->
 <section class="slide" data-label="中转站">
   <div class="slide-pad">
     <div class="pill reveal"><span class="pdot lilac"></span> 中转站是什么</div>
-    <h2 class="h-section reveal" style="font-size:56px;" lang="zh">中转站：一个入口，用 <em class="soft lilac">多家模型</em></h2>
-    <p class="lead reveal" style="font-size:32px;" lang="zh">把 GPT、Claude、DeepSeek 等收到一个地方。不用分别注册、分别充值、分别学用法。</p>
+    <h2 class="h-section reveal" style="font-size:50px;" lang="zh">她不需要五家账号<br>她需要 <em class="soft lilac">一个入口</em></h2>
+    <p class="lead reveal" style="font-size:28px;" lang="zh">把 GPT、Claude、DeepSeek 等收到一个地方。不用分别注册、分别充值、分别学用法。</p>
     <div class="grid-3">
-      <div class="card reveal" style="background:var(--blush)"><div class="label">痛点</div><h3 lang="zh">直接找官方很折腾</h3><p class="desc" lang="zh">开户麻烦、工具分散、账单难算，一个通道出问题就容易停。</p></div>
-      <div class="card reveal" style="background:var(--sage)"><div class="label">作用</div><h3 lang="zh">中间层帮你扛复杂度</h3><p class="desc" lang="zh">统一入口和账单，多家模型可选；网页能用，开发也能接。</p></div>
-      <div class="card reveal" style="background:var(--lemon)"><div class="label">结果</div><h3 lang="zh">更快把 AI 用起来</h3><p class="desc" lang="zh">个人先把事办成；企业少改代码，用量也好管。</p></div>
+      <div class="card reveal" style="background:var(--blush)"><div class="label">痛点</div><h3 lang="zh">直接找官方很折腾</h3><p class="desc" lang="zh">开户麻烦、工具分散、账单难算——小刘没时间研究这个。</p></div>
+      <div class="card reveal" style="background:var(--sage)"><div class="label">作用</div><h3 lang="zh">中间层扛复杂度</h3><p class="desc" lang="zh">统一入口和账单；网页能用，团队以后也能接。</p></div>
+      <div class="card reveal" style="background:var(--lemon)"><div class="label">结果</div><h3 lang="zh">更快把事办成</h3><p class="desc" lang="zh">个人先交差；企业少改代码，用量也好管。</p></div>
     </div>
-    <div class="speak reveal"><strong>口播：</strong>不用搞懂每家怎么开户。记住一句话就行：一个入口，用多家模型。</div>
+    <div class="speak reveal"><strong>口播：</strong>不用搞懂每家怎么开户。记住一句话：一个入口，用多家模型。</div>
   </div>
 </section>
 
-<!-- 11 PERSONAL VS BIZ -->
+<!-- 12 PERSONAL VS BIZ -->
 <section class="slide" data-label="个人与企业">
   <div class="slide-pad">
-    <div class="pill reveal"><span class="pdot sage"></span> 一个入口，两套用法</div>
-    <h2 class="h-section reveal" style="font-size:56px;" lang="zh">个人先办事；企业管好多模型与账单</h2>
+    <div class="pill reveal"><span class="pdot sage"></span> 两种用法</div>
+    <h2 class="h-section reveal" style="font-size:52px;" lang="zh">小刘先办事；团队再扩面</h2>
     <div class="grid-2">
       <div class="card reveal" style="background:var(--blush)">
         <div class="label">个人 / 创作者 / 小团队</div>
-        <h3 lang="zh">个人能直接用的</h3>
+        <h3 lang="zh">先把今晚办成</h3>
         <ul>
-          <li><strong>网页直接体验</strong>：写文案、出海报、出短视频素材</li>
-          <li><strong>一个账号多用</strong>：不用分别注册多家平台</li>
-          <li><strong>按量试用</strong>：先跑通一个小场景，再决定充值</li>
-          <li><strong>常用工具可接</strong>：Cursor、Claude Code 等改地址就能用</li>
+          <li>网页直接体验写 / 画 / 拍</li>
+          <li>一个账号，不用到处注册</li>
+          <li>按量试用，跑通再充值</li>
         </ul>
-        <p class="result" lang="zh">本周可做：登录 → 粘贴一条话术 → 出草稿</p>
+        <p class="result" lang="zh">本周动作：登录 → 粘贴一条话术 → 出草稿</p>
       </div>
       <div class="card reveal" style="background:var(--lilac)">
-        <div class="label">企业 / 产品团队 / 渠道</div>
-        <h3 lang="zh">企业能接进业务的</h3>
+        <div class="label">企业 / 产品 / 渠道</div>
+        <h3 lang="zh">先试再扩</h3>
         <ul>
-          <li><strong>统一接入</strong>：一套用法覆盖多家模型，少改业务代码</li>
-          <li><strong>统一账单与额度</strong>：用量可查，预算更好控</li>
-          <li><strong>多模型调度</strong>：文本 / 图像 / 视频按任务选</li>
-          <li><strong>团队可扩展</strong>：先试用验证，再扩到客服、内容、流程</li>
+          <li>统一接入与账单</li>
+          <li>多模型按任务调度</li>
+          <li>从内容、客服试点，再进业务系统</li>
         </ul>
-        <p class="result" lang="zh">稍后再谈：业务系统对接与额度策略</p>
+        <p class="result" lang="zh">本周动作：选一个部门，跑通一个场景</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 12 VALUES -->
+<!-- 13 VALUES -->
 <section class="slide" data-label="四件价值">
   <div class="slide-pad">
-    <div class="pill reveal"><span class="pdot blush"></span> 为什么用中转站</div>
-    <h2 class="h-section reveal" style="font-size:52px;" lang="zh">对个人和企业，主要是这 <em class="soft">四件事</em></h2>
-    <div class="grid-4">
-      <div class="card reveal" style="background:var(--lemon)"><div class="label">01</div><h3 lang="zh">统一入口</h3><p class="desc" lang="zh">一个入口用多家模型；少学几套规则，少管几套账号。</p></div>
-      <div class="card reveal" style="background:var(--blush)"><div class="label">02</div><h3 lang="zh">统一计费</h3><p class="desc" lang="zh">按实际用量付费，账单集中；个人好试，企业好做预算。</p></div>
-      <div class="card reveal" style="background:var(--sage)"><div class="label">03</div><h3 lang="zh">更稳更好用</h3><p class="desc" lang="zh">多通道调度，减少「某一个号挂了就全停」；网页与接口都能用。</p></div>
-      <div class="card reveal" style="background:var(--lilac)"><div class="label">04</div><h3 lang="zh">业务可扩展</h3><p class="desc" lang="zh">从文案、客服、翻译，再扩到业务系统，还是同一套入口。</p></div>
+    <div class="pill reveal"><span class="pdot blush"></span> 为什么选中转站</div>
+    <h2 class="h-section reveal" style="font-size:50px;" lang="zh">故事背后，其实是这四件事</h2>
+    <div class="grid-2">
+      <div class="card reveal" style="background:var(--lemon)"><div class="label">01 统一入口</div><h3 lang="zh">少开几扇门</h3><p class="desc" lang="zh">一个入口用多家模型——像小刘，不用再装第五个 App。</p></div>
+      <div class="card reveal" style="background:var(--blush)"><div class="label">02 统一计费</div><h3 lang="zh">账单看得清</h3><p class="desc" lang="zh">按实际用量；个人好试，企业好做预算。</p></div>
+      <div class="card reveal" style="background:var(--sage)"><div class="label">03 更稳更好用</div><h3 lang="zh">少一点全停</h3><p class="desc" lang="zh">多通道调度；网页与接口都能用。</p></div>
+      <div class="card reveal" style="background:var(--lilac)"><div class="label">04 可扩展</div><h3 lang="zh">今晚能用，明天能长</h3><p class="desc" lang="zh">从文案到客服到业务系统，还是同一套入口。</p></div>
     </div>
     <div class="speak reveal"><strong>口径：</strong>先试用、验证场景，再放大。不承诺「永不限速 / 无限免费」。</div>
   </div>
 </section>
 
-<!-- 13 THREE STEPS -->
+<!-- 14 THREE STEPS -->
 <section class="slide" data-label="三步上手">
   <div class="slide-pad">
-    <div class="pill reveal"><span class="pdot lemon"></span> 上手路径 · 不用写代码</div>
-    <h2 class="h-section reveal" style="font-size:60px;" lang="zh">三步就能开始</h2>
-    <p class="lead reveal" style="font-size:32px;" lang="zh">今天目标很具体：<em class="soft lemon">跑通一件小事</em>。</p>
-    <div class="flow-3">
+    <div class="pill reveal"><span class="pdot lemon"></span> 行动路径</div>
+    <h2 class="h-section reveal" style="font-size:56px;" lang="zh">小刘的 25 分钟路径<br>你也可以照着走</h2>
+    <div class="flow-3" style="margin-top:12px;">
       <div class="card reveal" style="background:var(--blush)">
         <span class="numeral">1</span>
-        <h3 lang="zh">打开网站并登录</h3>
-        <p class="desc" lang="zh">访问 www.cokeapi.com，邮箱验证码登录。不用装软件。</p>
-        <p class="result" lang="zh">大约 1 分钟</p>
+        <h3 lang="zh">打开并登录</h3>
+        <p class="desc" lang="zh">www.cokeapi.com<br>邮箱验证码。不用装软件。</p>
+        <p class="result" lang="zh">约 1 分钟</p>
       </div>
       <div class="flow-arrow reveal">→</div>
       <div class="card reveal" style="background:var(--sage)">
         <span class="numeral">2</span>
         <h3 lang="zh">选写 / 画 / 拍</h3>
-        <p class="desc" lang="zh">按今天任务选类型。先别纠结模型名。</p>
+        <p class="desc" lang="zh">今晚任务是文案就选写。<br>先别纠结模型名。</p>
         <p class="result" lang="zh">对上类型即可</p>
       </div>
       <div class="flow-arrow reveal">→</div>
       <div class="card reveal" style="background:var(--lilac)">
         <span class="numeral">3</span>
-        <h3 lang="zh">粘贴场景话术</h3>
-        <p class="desc" lang="zh">用前面紫色框话术。先出草稿，再改第二版。</p>
-        <p class="result" lang="zh">话术见场景页</p>
+        <h3 lang="zh">粘贴话术</h3>
+        <p class="desc" lang="zh">用前面紫色框。<br>先出草稿，再改第二版。</p>
+        <p class="result" lang="zh">17:05 有东西可交</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 14 COKEAPI -->
+<!-- 15 COKEAPI -->
 <section class="slide" data-label="落到 CokeAPI">
   <div class="slide-pad">
-    <div class="pill reveal"><span class="pdot lilac"></span> 落到 CokeAPI</div>
-    <h2 class="h-section reveal" style="font-size:56px;" lang="zh">CokeAPI：今天就能开始用的入口</h2>
-    <p class="lead reveal" style="font-size:30px;" lang="zh">聚合主流模型，覆盖写 / 画 / 拍，按量付费。</p>
-    <div class="grid-3">
-      <div class="card reveal" style="background:var(--blush)"><div class="label">个人</div><h3 lang="zh">先把事办成</h3><p class="desc" lang="zh">打开网站就能写文案、出海报、出短视频素材；话术可直接粘贴。</p><p class="result" lang="zh">本周动作：登录 → 粘贴一条话术 → 出草稿</p></div>
-      <div class="card reveal" style="background:var(--sage)"><div class="label">企业</div><h3 lang="zh">先试再扩</h3><p class="desc" lang="zh">统一入口与计费；内容、客服、办公场景先跑通，再接到业务系统。</p><p class="result" lang="zh">本周动作：选一个部门试点</p></div>
-      <div class="card reveal" style="background:var(--lilac)"><div class="label">渠道</div><h3 lang="zh">好讲、好推</h3><p class="desc" lang="zh">场景清楚、上手简单，按量服务客户，方便长期跟进。</p><p class="result" lang="zh">本周动作：带 1 个客户试一条场景</p></div>
+    <div class="story-split">
+      <div>
+        <div class="pill reveal"><span class="pdot lilac"></span> 落到 CokeAPI</div>
+        <h2 class="h-section reveal" style="font-size:48px;margin-top:16px;" lang="zh">故事的入口<br>就叫 <em class="soft lilac">CokeAPI</em></h2>
+        <p class="lead reveal" style="font-size:28px;margin-top:16px;" lang="zh">聚合主流模型，覆盖写 / 画 / 拍，按量付费。</p>
+        <div class="beat reveal" style="margin-top:22px;"><span class="t">个人</span><span class="d">先把事办成——登录、粘贴、出草稿。</span></div>
+        <div class="beat reveal"><span class="t">企业</span><span class="d">先试再扩——一个部门试点，再谈接入。</span></div>
+        <div class="beat reveal"><span class="t">渠道</span><span class="d">好讲好推——场景清楚，客户听得懂。</span></div>
+        <div class="speak reveal" style="margin-top:18px;"><strong>口播：</strong>中转站图的是省事、好管。入口就一个：www.cokeapi.com</div>
+      </div>
+      <div class="story-photo reveal"><img src="assets/story_team.jpg" alt="团队" /></div>
     </div>
-    <div class="speak reveal"><strong>口播：</strong>中转站图的是省事、好管。入口就一个：www.cokeapi.com</div>
   </div>
 </section>
 
-<!-- 15 CHANNEL -->
+<!-- 16 CHANNEL -->
 <section class="slide" data-label="渠道">
   <div class="slide-pad">
     <div class="pill reveal"><span class="pdot pink"></span> 合作伙伴</div>
-    <h2 class="h-section reveal" style="font-size:52px;" lang="zh">如果你是渠道 / 代理</h2>
-    <p class="lead reveal" style="font-size:28px;" lang="zh">客户听得懂，你才推得动。别先推参数——先问本周最头疼的一件内容 / 办公事。</p>
+    <h2 class="h-section reveal" style="font-size:50px;" lang="zh">如果你是渠道：别卖参数<br>先卖一个<em class="soft">能交差的故事</em></h2>
     <div class="grid-3">
-      <div class="card reveal" style="background:var(--lemon)"><div class="label">好讲</div><h3 lang="zh">场景好讲</h3><p class="desc" lang="zh">写画拍 + 六个场景，客户一听就懂。</p></div>
-      <div class="card reveal" style="background:var(--blush)"><div class="label">好用</div><h3 lang="zh">用户易上手</h3><p class="desc" lang="zh">三步开始，降低售后讲解成本。</p></div>
-      <div class="card reveal" style="background:var(--sage)"><div class="label">可持续</div><h3 lang="zh">可持续推广</h3><p class="desc" lang="zh">按量使用，方便长期跟客户。</p></div>
+      <div class="card reveal" style="background:var(--lemon)"><div class="label">好讲</div><h3 lang="zh">场景好讲</h3><p class="desc" lang="zh">「周五赶稿的小刘」——客户一秒对上号。</p></div>
+      <div class="card reveal" style="background:var(--blush)"><div class="label">好用</div><h3 lang="zh">三步上手</h3><p class="desc" lang="zh">售后不用讲模型，只带对方跑通一次。</p></div>
+      <div class="card reveal" style="background:var(--sage)"><div class="label">可持续</div><h3 lang="zh">按量长期跟</h3><p class="desc" lang="zh">用得上，才会续；续得上，才好推。</p></div>
     </div>
-    <div class="flow-3" style="margin-top:4px;">
-      <div class="card reveal" style="background:rgba(255,255,255,.55);padding:28px 32px;"><span class="numeral" style="font-size:40px;">1</span><h3 style="font-size:30px;" lang="zh">先讲场景</h3><p class="desc" style="font-size:22px;" lang="zh">问本周要交差的事，对上话术。</p></div>
+    <div class="flow-3" style="margin-top:6px;">
+      <div class="card reveal" style="background:rgba(255,255,255,.55);padding:26px 28px;"><span class="numeral" style="font-size:36px;">1</span><h3 style="font-size:28px;" lang="zh">先讲场景</h3><p class="desc" style="font-size:20px;" lang="zh">问本周最头疼的一件内容/办公事。</p></div>
       <div class="flow-arrow reveal">→</div>
-      <div class="card reveal" style="background:rgba(255,255,255,.55);padding:28px 32px;"><span class="numeral" style="font-size:40px;">2</span><h3 style="font-size:30px;" lang="zh">带试用</h3><p class="desc" style="font-size:22px;" lang="zh">打开 cokeapi.com，三步跑通。</p></div>
+      <div class="card reveal" style="background:rgba(255,255,255,.55);padding:26px 28px;"><span class="numeral" style="font-size:36px;">2</span><h3 style="font-size:28px;" lang="zh">带试用</h3><p class="desc" style="font-size:20px;" lang="zh">打开 cokeapi.com，三步跑通。</p></div>
       <div class="flow-arrow reveal">→</div>
-      <div class="card reveal" style="background:rgba(255,255,255,.55);padding:28px 32px;"><span class="numeral" style="font-size:40px;">3</span><h3 style="font-size:30px;" lang="zh">再谈合作</h3><p class="desc" style="font-size:22px;" lang="zh">留下对接，48 小时内跟进。</p></div>
+      <div class="card reveal" style="background:rgba(255,255,255,.55);padding:26px 28px;"><span class="numeral" style="font-size:36px;">3</span><h3 style="font-size:28px;" lang="zh">再谈合作</h3><p class="desc" style="font-size:20px;" lang="zh">留下对接，48 小时内跟进。</p></div>
     </div>
   </div>
 </section>
 
-<!-- 16 CTA -->
+<!-- 17 CALLBACK -->
+<section class="slide" data-label="故事回收">
+  <div class="slide-pad">
+    <div class="story-split">
+      <div class="story-photo reveal" style="height:680px;"><img src="assets/story_handshake.jpg" alt="行动" /></div>
+      <div>
+        <div class="pill reveal"><span class="pdot lemon"></span> 把故事说完</div>
+        <p class="callback reveal" style="margin-top:24px;" lang="zh">周五 17:05<br>小刘发出了第一版。</p>
+        <p class="lead reveal" style="font-size:30px;margin-top:22px;" lang="zh">不是因为她突然成为 AI 专家——<br>是因为她有了一个入口，和一句能粘贴的话术。</p>
+        <div class="speak reveal" style="margin-top:28px;"><strong>口播：</strong>今天讲到这里，不是让你记住模型名。是让你回去，也办成一件小事。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 CTA -->
 <section class="slide closer" data-label="下一步">
   <div class="closer-inner">
-    <div class="pill reveal"><span class="pdot lemon"></span> 下一步</div>
-    <h1 class="h-display reveal" style="font-size:72px;" lang="zh">下一步就 <em class="soft lemon">两件事</em></h1>
-    <div class="grid-2" style="margin-top:12px;">
+    <div class="pill reveal"><span class="pdot lemon"></span> 采取行动</div>
+    <h1 class="h-display reveal" style="font-size:64px;" lang="zh">下一步就 <em class="soft lemon">两件事</em></h1>
+    <div class="grid-2">
       <div class="card reveal" style="background:var(--blush)">
-        <div class="label">终端用户</div>
+        <div class="label">终端用户 · 像小刘一样</div>
         <h3 lang="zh">今天就试用一次</h3>
-        <p class="desc" lang="zh">挑任意一条场景话术，跑通写 / 画 / 拍之一。</p>
+        <p class="desc" lang="zh">挑一条场景话术，跑通写 / 画 / 拍之一。</p>
         <ul>
           <li>打开 www.cokeapi.com</li>
           <li>邮箱登录 → 选写 / 画 / 拍</li>
           <li>粘贴话术，出第一版草稿</li>
         </ul>
-        <p class="result" lang="zh">试成功：15 分钟内拿到一版能改的草稿</p>
+        <p class="result" lang="zh">成功标准：15 分钟内拿到一版能改的草稿</p>
       </div>
       <div class="card reveal" style="background:var(--lilac)">
-        <div class="label">渠道伙伴</div>
-        <h3 lang="zh">带走材料继续推</h3>
-        <p class="desc" lang="zh">用「场景 → 试用 → 合作」三步跟客户。</p>
+        <div class="label">渠道伙伴 · 带走故事</div>
+        <h3 lang="zh">用故事去推</h3>
+        <p class="desc" lang="zh">场景 → 试用 → 合作。先让客户对上「周五赶稿」。</p>
         <ul>
           <li>留下合作联系方式</li>
           <li>带走本宣讲与话术页</li>
           <li>会后 48 小时内跟进试用反馈</li>
         </ul>
-        <p class="result" lang="zh">试成功：客户说「草稿能用」，并约定下一步</p>
+        <p class="result" lang="zh">成功标准：客户说「草稿能用」，并约定下一步</p>
       </div>
     </div>
     <a class="url-big reveal" href="https://www.cokeapi.com" target="_blank" rel="noopener">www.cokeapi.com</a>
@@ -518,9 +550,7 @@ class SlidePresentation {
     this.buildProgress();
     this.fit();
     window.addEventListener('resize', () => this.fit());
-    this.bindKeys();
-    this.bindTouch();
-    this.bindWheel();
+    this.bindKeys(); this.bindTouch(); this.bindWheel();
     this.show(this.hashIndex());
     window.addEventListener('hashchange', () => this.show(this.hashIndex()));
   }
@@ -543,8 +573,7 @@ class SlidePresentation {
       this.controls.appendChild(d);
     });
     const c = document.createElement('span');
-    c.className = 'counter';
-    c.id = 'counter';
+    c.className = 'counter'; c.id = 'counter';
     this.controls.appendChild(c);
   }
   show(i) {
@@ -586,10 +615,8 @@ class SlidePresentation {
   bindWheel() {
     let t = false;
     document.addEventListener('wheel', (e) => {
-      if (t) return;
-      if (Math.abs(e.deltaY) < 30) return;
-      t = true;
-      (e.deltaY > 0 ? this.next() : this.prev());
+      if (t || Math.abs(e.deltaY) < 30) return;
+      t = true; (e.deltaY > 0 ? this.next() : this.prev());
       setTimeout(() => { t = false; }, 700);
     }, { passive: true });
   }
